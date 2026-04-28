@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 7%;
+    --foreground: 210 20% 90%;
+
+    --card: 220 18% 10%;
+    --card-foreground: 210 20% 90%;
+
+    --popover: 220 18% 10%;
+    --popover-foreground: 210 20% 90%;
+
+    --primary: 135 100% 32%;
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 212 80% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 15% 15%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 345 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 345 100% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 135 40% 20%;
+    --input: 220 15% 18%;
+    --ring: 135 100% 32%;
+
+    --radius: 0.5rem;
+
+    --cyber-green: 135 100% 32%;
+    --cyber-blue: 212 80% 55%;
+    --cyber-red: 345 100% 50%;
+    --cyber-amber: 38 100% 50%;
+    --cyber-purple: 270 70% 55%;
+
+    --sidebar-background: 220 20% 5%;
+    --sidebar-foreground: 210 20% 80%;
+    --sidebar-primary: 135 100% 32%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 220 15% 12%;
+    --sidebar-accent-foreground: 135 100% 32%;
+    --sidebar-border: 135 40% 15%;
+    --sidebar-ring: 135 100% 32%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Orbitron', sans-serif;
+  }
+}
+
+@layer utilities {
+  .neon-glow {
+    text-shadow: 0 0 7px hsl(var(--cyber-green)), 0 0 20px hsl(var(--cyber-green) / 0.5);
+  }
+  .neon-glow-red {
+    text-shadow: 0 0 7px hsl(var(--cyber-red)), 0 0 20px hsl(var(--cyber-red) / 0.5);
+  }
+  .neon-glow-blue {
+    text-shadow: 0 0 7px hsl(var(--cyber-blue)), 0 0 20px hsl(var(--cyber-blue) / 0.5);
+  }
+  .neon-border {
+    box-shadow: 0 0 15px hsl(var(--cyber-green) / 0.3), inset 0 0 15px hsl(var(--cyber-green) / 0.05);
+  }
+  .neon-border-red {
+    box-shadow: 0 0 15px hsl(var(--cyber-red) / 0.3), inset 0 0 15px hsl(var(--cyber-red) / 0.05);
+  }
+  .neon-border-blue {
+    box-shadow: 0 0 15px hsl(var(--cyber-blue) / 0.3), inset 0 0 15px hsl(var(--cyber-blue) / 0.05);
+  }
+  .glass-dark {
+    background: linear-gradient(135deg, hsl(220 18% 10% / 0.8), hsl(220 18% 6% / 0.95));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsl(220 20% 20% / 0.4);
+    box-shadow: inset 0 1px 0 0 hsl(0 0% 100% / 0.05), 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  }
+
+  .glass-panel {
+    background: hsl(220 18% 10% / 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--cyber-blue) / 0.2);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .bg-grid-pattern {
+    background-size: 40px 40px;
+    background-image: linear-gradient(to right, hsl(var(--cyber-blue) / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--cyber-blue) / 0.05) 1px, transparent 1px);
+    mask-image: radial-gradient(circle at center, black, transparent 80%);
+  }
+
+  .scanline {
+    position: relative;
+    overflow: hidden;
+  }
+  .scanline::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsl(135 100% 32% / 0.03) 2px,
+      hsl(135 100% 32% / 0.03) 4px
+    );
+    pointer-events: none;
+  }
+}
+
+@keyframes glitch {
+  0% { transform: translate(0) }
+  20% { transform: translate(-2px, 2px) }
+  40% { transform: translate(-2px, -2px) }
+  60% { transform: translate(2px, 2px) }
+  80% { transform: translate(2px, -2px) }
+  100% { transform: translate(0) }
+}
+
+@keyframes pulse-green {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(var(--cyber-blue) / 0.5); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--cyber-blue)); }
